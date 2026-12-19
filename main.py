@@ -15,7 +15,7 @@ class Pet:
 			"обувь": "нет"
 		}
 	def choose_options(self, question, options):
-		choice = input(question)
+		choice = input(f"\n{question}\n Твой выбор:")
 		if choice in options:
 			return options[choice]
 		else: 
@@ -182,15 +182,15 @@ grisha = Pet("Мини Гриша")
 print("Привет! Меня зовут", grisha.name)
 print("Я хочу кушать, моя сытость сейчас", grisha.hunger, "из 100")
 print("Я нахожусь сейчас в:", grisha.room)
-player_name = input("Как тебя зовут?")
-gender_choice = input("Выбери свой пол: 1 - мужской, 2 - женский")
+player_name = input("\nКак тебя зовут?\n Твое имя:") 
+gender_choice = input("\nВыбери свой пол: 1 - мужской, 2 - женский\n Твой пол:")
 if gender_choice == "2":
 		ending = "а"
 else:
 		ending = ""
 while True:
-	print(f"Имя: {grisha.name} | Сытость: {grisha.hunger} | Счастье: {grisha.happiness} | Энергия: {grisha.energy} | Чистота: {grisha.cleanliness}")
-	choice = input("0 - выйти, 1 - покормить, 2 - уход, 3 - погладить, 4 - сменить комнату, 5 - сделать подарок, 6 - сменить одежду, 7 - лечь спать")
+	print(f"\nИмя: {grisha.name} | Сытость: {grisha.hunger} | Счастье: {grisha.happiness} | Энергия: {grisha.energy} | Чистота: {grisha.cleanliness}\n")
+	choice = input(f"\n0 - выйти, 1 - покормить, 2 - уход, 3 - погладить, 4 - сменить комнату, 5 - сделать подарок, 6 - сменить одежду, 7 - лечь спать\n Твой выбор:")
 	if choice == "1":
 		grisha.feed()
 	elif choice == "2":
