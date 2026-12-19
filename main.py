@@ -160,6 +160,24 @@ class Pet:
 			self.happiness += 20
 			print(f"{self.name} увидел в окне зверушку и умилился.")
 		self.limit_stats()
+	def think(self):
+		thoughts =[
+			"За окном хорошая погода!",
+			f"Мне так нравится проводить время с {player_name}",
+			"Без тебя мне одиноко..."
+		]
+		room_thoughts = {
+			"Спальня": "Кровать так и манит поваляться...",
+			"Ванная": "Мне так нравится купаться с тобой!",
+			"Кухня": f"Сразу вспоминаю, как ты готовил{ending} мне еду."
+		}
+		if self.room in room_thoughts:
+			thoughts.append(room_thoughts[self.room])
+		if self.outfit["обувь"] == "берцы":
+			thoughts.append("В такой обуви мне и лужи не страшны!")
+		if self.outfit["головной убор"] == "панама":
+			thoughts.append(f"У нас одинаковые панамы, {player_name}.")
+		print(f"{self.name} думает: '{random.choice(thoughts)}'")
 grisha = Pet("Мини Гриша")
 print("Привет! Меня зовут", grisha.name)
 print("Я хочу кушать, моя сытость сейчас", grisha.hunger, "из 100")
@@ -191,3 +209,4 @@ while True:
 		print("Пока-пока!")
 		break
 	grisha.live()
+	grisha.think()
