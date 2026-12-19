@@ -9,13 +9,19 @@ outfit = "без одежды"
 print("Привет! Меня зовут", name)
 print("Я хочу кушать, моя сытость сейчас", hunger, "из 100")
 print("Я нахожусь сейчас в:",room)
+player_name = input("Как тебя зовут?")
+gender_choice = input("Выбери свой пол: 1 - мужской, 2 - женский")
+if gender_choice == "2":
+		ending = "а"
+else:
+		ending = ""
+
 while True:
 	print(f"Имя: {name} | Сытость: {hunger} | Счастье: {happiness}")
-	choice = input("0 - выйти, 1 - покормить, 2 - уход, 3 - погладить, 4 - сменить комнату")
+	choice = input("0 - выйти, 1 - покормить, 2 - уход, 3 - погладить, 4 - сменить комнату, 5 - сделать подарок, 6 - сменить одежду, 7 - заняться хобби")
 	if choice == "1":
-		print("Чем покормить? 1 - яблоко, 2 - шашлык, 3 - торт")
+		print("Чем покормить? 0 - выход, 1 - яблоко, 2 - шашлык, 3 - торт")
 		food = input("Выбери еду: ")
-
 		if food == "1":
 			hunger = hunger + 10
 			happiness = happiness + 15
@@ -34,7 +40,7 @@ while True:
 		else:
 			print("Такой еды в холодильнике нет!")
 	elif choice == "2":
-		clean = input("Как ухаживать за мной? 1 - расчесать, 2 - помыть, 3 - подстричь волосы")
+		clean = input("Как ухаживать за мной? 0 - выход, 1 - расчесать, 2 - помыть, 3 - подстричь волосы")
 		if clean == "1":
 			cleanliness = cleanliness + 5
 			happiness = happiness + 3
@@ -50,7 +56,7 @@ while True:
 		else:
 			print("Так делать нельзя!")
 	elif choice == "3":
-		pat = input("Куда погладить? 1 - по голове, 2 - по лицу, 3 - по телу")
+		pat = input("Куда погладить? 0 - выход, 1 - по голове, 2 - по лицу, 3 - по телу")
 		if pat == "1":
 			happiness = happiness + 10
 			print("Ах, как приятно!")
@@ -61,7 +67,7 @@ while True:
 			happiness = happiness + 5
 			print("Щекотно!")
 	elif choice == "4":
-		rooms = input("1 - Спальня, 2 - Кухня, 3 - Гостинная")
+		rooms = input("0 - выход, 1 - Спальня, 2 - Кухня, 3 - Гостинная")
 		if rooms == "1":
 			energy = energy + 50
 			print("Что ж, время готовиться ко сну")
@@ -72,10 +78,21 @@ while True:
 			happiness = happiness + 20
 			print("Хочу посмотреть с тобой фильм.")
 		else:
-			print("Нее, так не пойдет!)")		
-		if choice == "0":
+			print("Нее, так не пойдет!)")			
+	elif choice == "5":
+		gift = input("Что подарить? 0 - выход, 1 - игрушку, 2 - открытку, 3 - компьютер")
+		if gift == "1":
+			happiness = happiness + 10
+			print("Спасибо, я всегда буду хранить эту игрушку с собой.")
+		elif gift == "2":
+			happiness = happiness + 40
+			print(f"Ты сделал{ending} это для меня? Это так приятно. Теперь мое счастье: {happiness}")
+		elif gift == "3":
+			happiness = happiness + 20
+			print(f"Теперь я смогу сделать своего тамагочи! Мое счастье теперь: {happiness}")
+	elif choice == "0":
 			print("Пока-пока!")
-		break
+			break
 
 
 
